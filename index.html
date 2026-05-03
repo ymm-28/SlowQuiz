@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlowQuiz - ゆっくり表示クイズ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Home -->
+  <section id="view-home" class="view active">
+    <h1>SlowQuiz</h1>
+    <p class="subtitle">問題文が1文字ずつゆっくり表示されるクイズ</p>
+    <div class="menu">
+      <button class="menu-btn" data-mode="preset">プリセット早押しクイズ</button>
+      <button class="menu-btn" data-mode="custom">自作問題（テキスト/CSV）</button>
+      <button class="menu-btn secondary" id="open-settings">⚙ 設定</button>
+    </div>
+    <p class="footer-note">早押しクイズ300問収録 / 設定で表示速度・文字サイズなど変更可</p>
+  </section>
+
+  <!-- Custom input -->
+  <section id="view-custom" class="view">
+    <h2>自作問題を入力</h2>
+    <p class="hint">
+      テキスト：1行に「問題,答え」（カンマ or タブ区切り）／問題のみも可<br>
+      CSVファイル：「問題,答え」の形式（ヘッダ行あってもOK）
+    </p>
+    <textarea id="custom-text" rows="10" placeholder="例：&#10;日本の首都は?,東京&#10;富士山の高さは?,3776メートル"></textarea>
+    <div class="row">
+      <label class="file-btn">
+        CSVファイルを選択
+        <input type="file" id="csv-file" accept=".csv,.txt">
+      </label>
+      <button id="custom-start">スタート</button>
+      <button class="secondary" data-back>戻る</button>
+    </div>
+    <p id="custom-error" class="error"></p>
+  </section>
+
+  <!-- Quiz -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-header">
+      <span id="quiz-counter">1 / 1</span>
+      <button class="secondary small" data-back>終了</button>
+    </div>
+    <div id="question-display" class="question-display"></div>
+    <div id="answer-display" class="answer-display"></div>
+    <div class="quiz-controls">
+      <button id="btn-pause">一時停止</button>
+      <button id="btn-show-answer">答えを見る</button>
+      <button id="btn-next">次の問題 ▶</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view">
+    <h2>設定</h2>
+    <div class="settings-group">
+      <label>1文字あたりの表示時間 <span id="val-char-time">200</span> ms</label>
+      <input type="range" id="set-char-time" min="30" max="1000" step="10" value="200">
+    </div>
+    <div class="settings-group">
+      <label>フェード時間 <span id="val-fade-time">400</span> ms</label>
+      <input type="range" id="set-fade-time" min="0" max="2000" step="50" value="400">
+    </div>
+    <div class="settings-group">
+      <label><input type="checkbox" id="set-fade-enabled" checked> フェードを有効にする</label>
+    </div>
+    <div class="settings-group">
+      <label>文字サイズ <span id="val-font-size">48</span> px</label>
+      <input type="range" id="set-font-size" min="16" max="120" step="2" value="48">
+    </div>
+    <div class="settings-group">
+      <label>テーマ</label>
+      <select id="set-theme">
+        <option value="dark">ダーク</option>
+        <option value="light">ライト</option>
+        <option value="sepia">セピア</option>
+      </select>
+    </div>
+    <div class="settings-group">
+      <label><input type="checkbox" id="set-shuffle" checked> 出題順をシャッフル</label>
+    </div>
+    <div class="settings-group">
+      <label><input type="checkbox" id="set-auto-answer"> 表示完了後に自動で答え表示</label>
+    </div>
+    <div class="row">
+      <button data-back>保存して戻る</button>
+      <button class="secondary" id="reset-settings">初期値に戻す</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
